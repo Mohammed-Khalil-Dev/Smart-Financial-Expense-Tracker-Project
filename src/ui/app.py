@@ -1,4 +1,12 @@
 
+import sys
+from pathlib import Path
+
+# Make src/ importable on Streamlit Cloud
+SRC_DIR = Path(__file__).parent.parent.absolute()
+if str(SRC_DIR) not in sys.path:
+    sys.path.append(str(SRC_DIR))
+
 import streamlit as st
 
 import sidebar
@@ -11,6 +19,7 @@ import tabs
 
 
 def main() -> None:
+
     st.set_page_config(
         page_title="Smart Financial Expense Tracker",
         layout="wide",

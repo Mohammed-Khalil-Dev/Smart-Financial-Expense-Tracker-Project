@@ -8,7 +8,5 @@ def main() -> None:
     # run streamlit
     subprocess.run(args=[sys.executable, "-m", "streamlit", "run", str(app_path)], check=True)
 
-
-
 if __name__ == "__main__":
     main()
