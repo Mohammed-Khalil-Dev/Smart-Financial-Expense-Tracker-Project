@@ -15,10 +15,10 @@ class EmptyDataError(ValueError):
 
 def _apply_styling(config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     viz_cfg = (config or {}).get("visualization", {})
-    palette = viz_cfg.get("palette", "viridis")
+    palette = viz_cfg.get("color_palette", viz_cfg.get("palette", "viridis"))
     font_size = viz_cfg.get("font_size", 10)
-    figsize = tuple(viz_cfg.get("figsize", [10, 5]))
-    dpi = viz_cfg.get("dpi", 150)
+    figsize = tuple(viz_cfg.get("figure_size", viz_cfg.get("figsize", [10, 6])))
+    dpi = viz_cfg.get("figure_dpi", viz_cfg.get("dpi", 100))
 
     sns.set_theme(style="whitegrid", palette=palette)
     plt.rcParams.update({

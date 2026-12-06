@@ -24,10 +24,14 @@ def export_figure(
     close_fig: bool = True,
 ) -> Optional[str]:
     cfg = config or {}
+    paths_cfg = cfg.get("paths", {})
     viz_cfg = cfg.get("visualization", {})
-    save_enabled = cfg.get("save_to_outputs", viz_cfg.get("save_to_outputs", True))
-    output_dir = cfg.get("output_dir", "outputs")
-    dpi = viz_cfg.get("dpi", 300)
+    save_enabled = cfg.get(
+        "save_to_outputs",
+        paths_cfg.get("save_to_outputs", viz_cfg.get("save_to_outputs", True)),
+    )
+    output_dir = cfg.get("output_dir", paths_cfg.get("output_dir", "outputs"))
+    dpi = viz_cfg.get("export_dpi", viz_cfg.get("dpi", 300))
 
     safe_name = _sanitize_filename(filename)
     if not safe_name.lower().endswith(".png"):
@@ -54,7 +58,9 @@ def export_summary_csv(
     filename: str = "summary_report.csv",
     config: Optional[Dict[str, Any]] = None,
 ) -> str:
-    output_dir = (config or {}).get("output_dir", "outputs")
+    cfg = config or {}
+    paths_cfg = cfg.get("paths", {})
+    output_dir = cfg.get("output_dir", paths_cfg.get("output_dir", "outputs"))
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
