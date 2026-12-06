@@ -7,7 +7,8 @@
     "raw_dir": "data/raw",
     "processed_dir": "data/processed",
     "output_dir": "outputs",
-    "log_file": "logs/app.log"
+    "log_file": "logs/app.log",
+    "save_to_outputs": true
   },
   "schema": {
     "required_columns": ["date", "category", "amount"],
