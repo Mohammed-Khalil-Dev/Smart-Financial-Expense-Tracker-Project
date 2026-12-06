@@ -4,9 +4,13 @@ from pathlib import Path
 
 
 def main() -> None:
-    app_path = Path(__file__).parent / "ui" / "app.py"
-    # run streamlit
-    subprocess.run(args=[sys.executable, "-m", "streamlit", "run", str(app_path)], check=True)
+    root_dir = Path(__file__).resolve().parents[1]
+    app_path = Path(__file__).resolve().parent / "ui" / "app.py"
+    subprocess.run(
+        args=[sys.executable, "-m", "streamlit", "run", str(app_path)],
+        cwd=str(root_dir),
+        check=True,
+    )
 
 if __name__ == "__main__":
     main()
