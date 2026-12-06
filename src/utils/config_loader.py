@@ -94,7 +94,6 @@ def sanitize_filename(filename: str, default_name: str = "export.csv") -> str:
 def verify_offline_mode() -> bool:
     try:
         test_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        peer = None
         try:
             peer = test_sock.getpeername()
         except OSError:
