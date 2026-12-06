@@ -15,7 +15,7 @@ def load_raw_csv(file_path: str | Path) -> pd.DataFrame:
         raise FileNotFoundError(msg)
 
     try:
-        df = pd.read_csv(path, encoding="utf-8")
+        df = pd.read_csv(path, encoding="utf-8-sig")
     except EmptyDataError as exc:
         msg = f"Raw CSV file is empty or has no columns: {path}"
         logger.error(msg)

@@ -15,8 +15,8 @@ from src.cleaning.cleaner import clean_expenses
 def test_load_raw_csv_success(tmp_path: Path) -> None:
     csv_file = tmp_path / "expenses.csv"
     csv_file.write_text(
-        "date,category,amount,payment_method,merchant,description\n"
-        "2026-05-01,Food,25.5,Card,Panda,Lunch\n",
+        "date,category,amount\n"
+        "2026-05-01,Food,25.5\n",
         encoding="utf-8",
     )
     df = load_raw_csv(csv_file)
@@ -53,10 +53,7 @@ def test_validate_raw_input_passes() -> None:
         {
             "date": ["2026-05-01"],
             "category": ["Food"],
-            "amount": [15.0],
-            "payment_method": ["Cash"],
-            "merchant": ["Store"],
-            "description": ["Snack"],
+            "amount": [15.0]
         }
     )
     validated = validate_raw_input("sample.csv", df)
@@ -68,10 +65,7 @@ def test_clean_expenses_pipeline_and_save(tmp_path: Path) -> None:
         {
             "date": ["2026-05-01", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "invalid-date"],
             "category": ["Food", "Food", None, "Transport", "Bills", "Food"],
-            "amount": ["$20.00", "$20.00", "25.0", "30.0", "10000.0", "15.0"],
-            "payment_method": ["Card", "Card", "Cash", "Card", "Card", "Cash"],
-            "merchant": ["Panda", "Panda", "Albaik", "Uber", "STC", "Panda"],
-            "description": ["Groceries", "Groceries", "Meal", "Ride", "Bill", "Bad row"],
+            "amount": ["$20.00", "$20.00", "25.0", "30.0", "10000.0", "15.0"]
         }
     )
 

@@ -17,7 +17,9 @@ def clean_expenses(
         logger.error(msg)
         raise ValueError(msg)
 
+
     cleaned = df.copy()
+    cleaned.columns = cleaned.columns.str.strip().str.lower()
     initial_rows = len(cleaned)
 
     # 1. Remove duplicate rows
@@ -34,7 +36,7 @@ def clean_expenses(
         cleaned["date"] = pd.to_datetime(cleaned["date"], errors="coerce")
 
     if "amount" in cleaned.columns:
-        if cleaned["amount"].dtype == object or str(cleaned["amount"].dtype).startswith("string"):
+        if not pd.api.types.is_numeric_dtype(cleaned["amount"]):
             cleaned["amount"] = (
                 cleaned["amount"]
                 .astype(str)
@@ -58,8 +60,8 @@ def clean_expenses(
     iqr_multiplier = 1.5
     if isinstance(config, dict):
         cleaning_cfg = config.get("cleaning", {})
-        if isinstance(cleaning_cfg, dict) and "iqr_multiplier" in cleaning_cfg:
-            iqr_multiplier = float(cleaning_cfg["iqr_multiplier"])
+        if isinstance(cleaning_cfg, dict) and "outlier_iqr_multiplier" in cleaning_cfg:
+            iqr_multiplier = float(cleaning_cfg["outlier_iqr_multiplier"])
 
     if "amount" in cleaned.columns and len(cleaned) >= 4:
         q1 = cleaned["amount"].quantile(0.25)

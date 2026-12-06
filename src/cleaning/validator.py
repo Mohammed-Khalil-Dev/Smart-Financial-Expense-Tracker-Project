@@ -6,14 +6,7 @@ import pandas as pd
 logger = logging.getLogger(__name__)
 
 ALLOWED_EXTENSIONS = {".csv"}
-DEFAULT_REQUIRED_COLUMNS = [
-    "date",
-    "category",
-    "amount",
-    "payment_method",
-    "merchant",
-    "description",
-]
+DEFAULT_REQUIRED_COLUMNS = ["date", "category", "amount"]
 
 
 def validate_file_extension(file_path: str | Path) -> None:
@@ -37,7 +30,7 @@ def validate_required_columns(
         raise ValueError(msg)
 
     expected = list(required_columns) if required_columns is not None else DEFAULT_REQUIRED_COLUMNS
-    actual_cols = set(df.columns)
+    actual_cols = set(df.columns.str.strip().str.lower())
     missing_cols = [col for col in expected if col not in actual_cols]
 
     if missing_cols:
