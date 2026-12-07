@@ -47,6 +47,7 @@ def render_sidebar(
             st.session_state.raw_df = raw_df
             st.session_state.cleaned_df = cleaned_df
             st.session_state.file_id = uploaded_file.file_id
+            st.session_state.ai_results = None
             st.sidebar.success(
                 f"Loaded & cleaned {len(cleaned_df):,} rows (from {len(raw_df):,} raw rows)."
             )
