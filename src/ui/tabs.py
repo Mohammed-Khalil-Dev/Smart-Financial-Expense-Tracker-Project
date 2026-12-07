@@ -94,7 +94,7 @@ def tab_visual_analytics(
             corr_df = filtered_df.copy()
             if "date" in corr_df.columns:
                 parsed_dates = pd.to_datetime(corr_df["date"], errors="coerce")
-                corr_df["day_of_week"] = parsed_dates.dt.dayofweek
+                corr_df["day_of_week"] = parsed_dates.dt.day_of_week
                 corr_df["month"] = parsed_dates.dt.month
             fig_corr = plot_correlation_heatmap(corr_df, config=config)
             st.pyplot(fig_corr, use_container_width=True)

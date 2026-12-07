@@ -73,7 +73,7 @@ class FeatureEngineer:
             self.logger.error(msg)
             raise ValueError(msg) from exc
 
-        day_of_week = dt.dt.dayofweek.astype(np.float32)
+        day_of_week = dt.dt.day_of_week.astype(np.float32)
         month = dt.dt.month.astype(np.float32)
         day_of_month = dt.dt.day.astype(np.float32)
 
