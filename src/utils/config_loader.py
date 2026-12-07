@@ -84,7 +84,7 @@ def sanitize_filename(filename: str, default_name: str = "export.csv") -> str:
     if not filename or not isinstance(filename, str):
         return default_name
 
-    clean_name = Path(filename).name
+    clean_name = Path(filename.replace("\\", "/")).name
     clean_name = clean_name.replace("..", "").replace("/", "").replace("\\", "")
     clean_name = re.sub(r"[^a-zA-Z0-9._-]", "_", clean_name).strip("._")
 
